@@ -755,6 +755,12 @@ def initial():
 
     path = os.path.abspath(__file__)
     ATA_PATH = os.path.dirname(path)
+    
+    # Check if local data exists, if not try sibling f5_tts_th/data
+    if not os.path.exists(os.path.join(ATA_PATH, 'data')):
+        sibling_data = os.path.join(os.path.dirname(ATA_PATH), 'f5_tts_th')
+        if os.path.exists(os.path.join(sibling_data, 'data')):
+            ATA_PATH = sibling_data
 
     read_sylpattern(ATA_PATH + '/data/sylrule.lts')
     read_syldict(ATA_PATH +  '/data/thaisyl.dict')
@@ -777,6 +783,11 @@ ONSETS = ["b","p","P","m","f","d","t","T","n","s","r","l","c","C","k","K","N","w
 CODAS = ["p","m","f","t","d","n","s","l","c","k","N","w","j","?","-"]
 
 abs_dir = os.path.dirname(__file__)
+if not os.path.exists(os.path.join(abs_dir, 'data')):
+    sibling_data = os.path.join(os.path.dirname(abs_dir), 'f5_tts_th')
+    if os.path.exists(os.path.join(sibling_data, 'data')):
+        abs_dir = sibling_data
+
 with open(abs_dir + '/data/thai2phone.csv', encoding="utf-8") as f:
     THAI2PHONE_DICT = dict(csv.reader(f))
     THAI2PHONE_DICT = {k:v for k,v in THAI2PHONE_DICT.items() if v != ''}
